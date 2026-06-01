@@ -1,0 +1,281 @@
+/* ============================================
+   Hero 组件样式
+   响应式 · 渐变主题 · 淡入动画
+   ============================================ */
+
+/* ---------- 基础 ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 92vh;
+  padding: 6rem 2rem 8rem;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ---------- 背景装饰 ---------- */
+.hero__gradient-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -20%, rgba(99, 102, 241, 0.25), transparent),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(139, 92, 246, 0.15), transparent),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(52, 211, 153, 0.10), transparent);
+  pointer-events: none;
+}
+
+/* ---------- 容器 ---------- */
+.hero__container {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+
+  /* 淡入上移动画 */
+  animation: hero-fade-in 0.8s ease-out forwards;
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 徽标 ---------- */
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(4px);
+  animation: hero-fade-in 0.8s 0.15s ease-out both;
+}
+
+.hero__badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+  animation: hero-pulse 2s ease-in-out infinite;
+}
+
+@keyframes hero-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ---------- 标题 ---------- */
+.hero__title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+
+  /* 渐变文字 */
+  background: linear-gradient(135deg, #f8fafc 0%, #c7d2fe 50%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: hero-fade-in 0.8s 0.3s ease-out both;
+}
+
+/* ---------- 副标题 ---------- */
+.hero__subtitle {
+  margin: 0 auto 2.5rem;
+  max-width: 600px;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.65);
+  animation: hero-fade-in 0.8s 0.45s ease-out both;
+}
+
+/* ---------- 按钮组 ---------- */
+.hero__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: hero-fade-in 0.8s 0.6s ease-out both;
+}
+
+/* ---------- 按钮基础 ---------- */
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hero__btn:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 3px;
+}
+
+.hero__btn:active {
+  transform: scale(0.97);
+}
+
+/* ---------- 主按钮 ---------- */
+.hero__btn--primary {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+}
+
+.hero__btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(99, 102, 241, 0.5);
+}
+
+.hero__btn--primary:active {
+  transform: translateY(0);
+}
+
+.hero__btn-icon {
+  transition: transform 0.25s ease;
+}
+
+.hero__btn--primary:hover .hero__btn-icon {
+  transform: translateX(4px);
+}
+
+/* ---------- 次按钮 ---------- */
+.hero__btn--secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(4px);
+}
+
+.hero__btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- 底部波浪 ---------- */
+.hero__wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero__wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================
+   响应式
+   ============================================ */
+
+/* 平板 */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 80vh;
+    padding: 4rem 1.5rem 6rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .hero__btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.9rem 1.5rem;
+  }
+}
+
+/* 手机 */
+@media (max-width: 480px) {
+  .hero {
+    min-height: 70vh;
+    padding: 3rem 1rem 5rem;
+  }
+
+  .hero__badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.8rem;
+  }
+
+  .hero__subtitle {
+    font-size: 0.95rem;
+  }
+
+  .hero__wave {
+    height: 60px;
+  }
+}
+
+/* 大屏 */
+@media (min-width: 1200px) {
+  .hero {
+    min-height: 85vh;
+    padding: 8rem 2rem 10rem;
+  }
+
+  .hero__container {
+    max-width: 900px;
+  }
+}
+
+/* ---------- 减少动画偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero__container,
+  .hero__badge,
+  .hero__title,
+  .hero__subtitle,
+  .hero__actions,
+  .hero__badge-dot {
+    animation: none;
+  }
+
+  .hero__btn--primary:hover {
+    transform: none;
+  }
+}

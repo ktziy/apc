@@ -1,0 +1,12 @@
+{
+  "name": "apc",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r build",
+    "start": "node start-apc.mjs",
+    "dev:gateway": "node --input-type=module -e \"import {createLLM} from './packages/llm/dist/index.js';import {GatewayServer} from './packages/gateway/dist/index.js';new GatewayServer().start('.',createLLM('.'),{port:3080});console.log('Gateway OK')\"",
+    "electron": "electron packages/gui",
+    "package": "cd packages/gui && electron-builder",
+    "check": "pnpm -r check"
+  }
+}
